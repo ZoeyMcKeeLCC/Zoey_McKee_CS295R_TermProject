@@ -19,6 +19,11 @@ export class Question{
         this.everSolved = true
     }
 
+    resetQuestion(){
+        console.log("Question status reset!!!")
+        this.wasCorrect = undefined
+    }
+
     checkGuess(guess){
         //If guess is equal to the answer...
         if(guess.toLowerCase().replace(' ','') === this.answer.toLowerCase().replace(' ','')){

@@ -37,7 +37,6 @@ export class QuestionSet{
             return true
         }
         else{
-            this.ShuffleDeck()
             return false
         }
     }
@@ -58,15 +57,19 @@ export class QuestionSet{
     }
 
     ShuffleDeck(){
-        console.log(`Shuffling deck! Array Length: ${this.questionArray.length}`)
-        for(let i = 0; i < this.questionArray.length*5;i++){
-            let randIndexA = this.randomNum(0,this.questionArray.length);
-            let randIndexB = this.randomNum(0,this.questionArray.length);
+        console.log(`Shuffling deck! Array Length: ${this.activeQuestionArray.length}`)
+        for(let i = 0; i < this.activeQuestionArray.length*5;i++){
+            let randIndexA = this.randomNum(0,this.activeQuestionArray.length);
+            let randIndexB = this.randomNum(0,this.activeQuestionArray.length);
             console.log(`Index A: ${randIndexA} Index B: ${randIndexB}`);
-            [this.questionArray[randIndexA], this.questionArray[randIndexB]] = [this.questionArray[randIndexB], this.questionArray[randIndexA]]
+            [this.activeQuestionArray[randIndexA], this.activeQuestionArray[randIndexB]] = [this.activeQuestionArray[randIndexB], this.activeQuestionArray[randIndexA]]
         }
         this.questionArray = [...this.questionArray];
-        console.log(this.questionArray)
+        console.log(this.activeQuestionArray)
+    }
+
+    resetCurrentQuestion(){
+        this.activeQuestionArray[0].resetQuestion();
     }
 
     randomNum(min, max) {

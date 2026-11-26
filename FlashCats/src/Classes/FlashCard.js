@@ -8,6 +8,10 @@ export class FlashCard{
         this.examDate = examDate
     }
 
+    popQuestion(){
+        this.questionSet.popQuestion()
+    }
+
     answerQuestion(){
         this.questionSet.answerQuestion()
     }
@@ -16,4 +20,12 @@ export class FlashCard{
         this.questionSet.checkGuess(guess)
     }
 
+    ShuffleDeck(){
+        this.questionSet.ShuffleDeck()
+    }
+
+    resetCurrentQuestion(){
+        console.log("~~ RESETTING QUESTION STATUS ~~")
+        this.questionSet.resetCurrentQuestion()
+    }
 }
