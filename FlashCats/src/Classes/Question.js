@@ -1,0 +1,32 @@
+export class Question{
+    constructor(question, answer){
+        this.id = this.randomNum(100000, 999999)
+        this.question = question //Stores the flashcards question
+        this.answer = answer //Stores the flash cards answer
+        this.wasCorrect = undefined //A marker that tracks if the question has been solved or not. True for correct, false for wrong, undefined for not attempted
+        this.everSolved = false //A marker that tells the game whether or not the question has ever been solved by the user
+    }
+
+    randomNum(min, max) {
+        const minCeiled = Math.ceil(min);
+        const maxFloored = Math.floor(max);
+        return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+    }
+
+    CheckGuess(guess){
+        //If guess is equal to the answer...
+        if(guess.lower().replaceAll(' ', '') == this.answer.lower().replaceAll(' ', '')){
+            //Set the question as being answered correctly, return true
+            this.wasCorrect = true
+            this.everSolved = true
+            return true
+        }
+
+        //Else, set question as being answer wrong, return false
+        else{
+            this.wasCorrect = false
+            return false
+        }
+    }
+
+}
