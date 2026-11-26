@@ -13,9 +13,15 @@ export class Question{
         return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
     }
 
-    CheckGuess(guess){
+    answerCorrect(){
+        console.log("Auto Correct..")
+        this.wasCorrect = true
+        this.everSolved = true
+    }
+
+    checkGuess(guess){
         //If guess is equal to the answer...
-        if(guess.lower().replaceAll(' ', '') == this.answer.lower().replaceAll(' ', '')){
+        if(guess.toLowerCase().replace(' ','') === this.answer.toLowerCase().replace(' ','')){
             //Set the question as being answered correctly, return true
             this.wasCorrect = true
             this.everSolved = true

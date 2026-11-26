@@ -5,6 +5,7 @@ export class QuestionSet{
     constructor(questionArray){
         this.questionArray = []
         this.formatQuestionArray(questionArray)
+        this.activeQuestionArray = [...this.questionArray]
     }
 
     formatQuestionArray(questionArray){
@@ -12,6 +13,14 @@ export class QuestionSet{
             console.log(`${(questionArray[i][0])}, ${questionArray[i][1]}`)
             this.questionArray.push(new Question(questionArray[i][0], questionArray[i][1]))
         }
+    }
+
+    answerQuestion(){
+        this.activeQuestionArray[0].answerCorrect()
+    }
+
+    popQuestion(){
+        this.activeQuestionArray.splice(0,1)
     }
 
     addQuestion(questionParams){
@@ -24,12 +33,12 @@ export class QuestionSet{
     }
 
     checkGuess(guess){
-        if(this.tempQuestionArray[0].CheckGuess(guess)){
-            this.tempQuestionArray.splice(0,1)
+        if(this.activeQuestionArray[0].checkGuess(guess)){
             return true
         }
         else{
             this.ShuffleDeck()
+            return false
         }
     }
 
@@ -49,13 +58,15 @@ export class QuestionSet{
     }
 
     ShuffleDeck(){
-        //Performs this operation to ensure that the first card of the deck always gets shuffled
-        [this.questionArray[0], this.questionArray[this.questionArray.length - 1]] = [this.questionArray[this.questionArray.length - 1], this.questionArray[0]]
-        for(let i = 0; i<this.questionArray.length*5;i++){
-            let randIndexA = this.randomNum(0,this.questionArray.length - 1);
-            let randIndexB = this.randomNum(0,this.questionArray.length - 1);
+        console.log(`Shuffling deck! Array Length: ${this.questionArray.length}`)
+        for(let i = 0; i < this.questionArray.length*5;i++){
+            let randIndexA = this.randomNum(0,this.questionArray.length);
+            let randIndexB = this.randomNum(0,this.questionArray.length);
+            console.log(`Index A: ${randIndexA} Index B: ${randIndexB}`);
             [this.questionArray[randIndexA], this.questionArray[randIndexB]] = [this.questionArray[randIndexB], this.questionArray[randIndexA]]
         }
+        this.questionArray = [...this.questionArray];
+        console.log(this.questionArray)
     }
 
     randomNum(min, max) {

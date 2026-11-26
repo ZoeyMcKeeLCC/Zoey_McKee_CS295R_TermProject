@@ -8,4 +8,12 @@ export class FlashCard{
         this.examDate = examDate
     }
 
+    answerQuestion(){
+        this.questionSet.answerQuestion()
+    }
+
+    checkGuess(guess){
+        this.questionSet.checkGuess(guess)
+    }
+
 }
