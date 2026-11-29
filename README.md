@@ -2,6 +2,7 @@
 This project allows users to create and quiz themselves with flash cards. The more you study, the more you can level up your cat adventurer, obtain gold and buy new cosmetics.
 
 ##How to Run
+
 ###On a browser
 Visit the live site at https://zoey-mckee-cs295r-termproject.onrender.com/
 
