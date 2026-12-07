@@ -16,12 +16,10 @@ seed(flashcardObj) {
     this.name = flashcardObj.name;
     this.examDate = flashcardObj.examDate;
 
-    this.questionList = new QuestionSet([["",""]]);
+    this.questionList = new QuestionSet(undefined);
 
     console.log(flashcardObj.questionList)
-    this.questionList.seed(flashcardObj.questionList);
-
-    return this
+    this.questionList.iterativeSeed(flashcardObj.questionList);
 }
 
     answerQuestion(){

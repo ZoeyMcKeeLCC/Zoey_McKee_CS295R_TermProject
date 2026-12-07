@@ -1,7 +1,4 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import {Player} from '/src/Classes/Player.js'
 import { FlashCard } from '/src/Classes/FlashCard.js'
@@ -15,12 +12,12 @@ function getPlayer(){
   const playerData = new Player("New Player")
   console.log("__Player DATA__")
   console.log(playerData)
-  
+
   console.log("__RAW DATA__")
   console.log(rawData)
 
-  
-  playerData.seed(rawData)
+  //Runs the seed method on the newly created Player obj to intantiate all the classes
+  playerData.iterativeSeed(rawData)
 
   console.log("!!!GET PLAYER DATA!!!")
   console.log(playerData)
@@ -31,7 +28,9 @@ export function QuizMenu() {
   const {deckId} = Number(useParams())
   const player = getPlayer()
   const [count, setCount] = useState([])
-  const [selectedDeck, setSelectedDeck] = useState(new FlashCard("test", [["",""]]).seed(player.flashcardDeck.find(deck => deck.id === deckId)));
+  console.log("FINISHED PLAYER OBJECT!")
+  console.log(player)
+  const [selectedDeck, setSelectedDeck] = useState(player.flashcardDeck.find(deck => deck.id === deckId));
   const [input, setInput] = useState("")
   const [activeQuestionIndex, setActiveQuestion] = useState(0)
   console.log(selectedDeck)

@@ -1,3 +1,5 @@
+//Question class, acts as the object stored by the QuestionSet of the
+//FlashCard obj. Holds the questions, answers, and state of each question
 export class Question{
     constructor(id, question, answer){
         this.id = (id !== undefined ? id : this.randomNum(100000, 999999))

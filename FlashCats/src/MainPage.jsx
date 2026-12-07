@@ -1,7 +1,4 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { FlashCard } from '/src/Classes/FlashCard.js'
 import {QuizMenu} from '/src/QuizMenu.jsx'
@@ -28,9 +25,9 @@ export function MainPage() {
         <h1>Welcome back, {player.username}</h1>
       </div>
       <div>
+          <button className="bg-red-300 rounded-2xl border-2 text-sm p-px w-fit" onClick={() => navigate(`/create`)}>Add New FLashcard Deck!</button>
         <h2>Your Flashcards</h2>
         <div className="flex bg-gray-200">
-          
           {player.flashcardDeck.map((item, index) => (
                           <div key={player.flashcardDeck[index].id} className="flex justify-left">
                 <div className="flex justify-start flex-col bg-orange-300 m-1 p-2 rounded-2xl border-2 w-64" onClick={() => {setQuizSelected(player.flashcardDeck[index].id); navigate(`/quiz/${quizSelected}`)}} key={index}>

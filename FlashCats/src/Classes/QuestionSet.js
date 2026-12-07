@@ -1,15 +1,19 @@
 import {Question} from '/src/Classes/Question.js'
 
+//QuestionSet object. A class held by the FlashCard that allows it to perform
+//Operations on the FlashCard Array easily
 export class QuestionSet{
     
     constructor(questionArray){
         this.questionArray = []
-        this.formatQuestionArray(questionArray)
+        questionArray != null &&questionArray != undefined ? this.formatQuestionArray(questionArray) : this.questionArray
         this.activeQuestionArray = [...this.questionArray]
     }
 
+    //Seed method. Takes in an object with QuestionSet parameters
+    //and sets it's own values equal to them
     seed(questionSetObj) {
-        console.log("[[[ QuestionSetObj]]]")
+        console.log("!!! BAD SEED !!!")
         console.log(questionSetObj)
         this.questionArray = questionSetObj.questionArray.map(questionObj => {
         console.log(questionObj)
@@ -25,6 +29,17 @@ export class QuestionSet{
         });
 
         this.activeQuestionArray = [...this.questionArray];
+    }
+
+    iterativeSeed(questionSetObj){
+        console.log("[[[ questionSetObj ]]]")
+        console.log(questionSetObj)
+        this.questionArray = []
+        for(let i = 0; i < questionSetObj.questionArray.length; i++){
+            console.log(questionSetObj)
+            let tempQuestion = new Question(undefined, undefined, undefined)
+            tempQuestion.seed(questionSetObj.questionArray[i])
+        }
     }
 
 

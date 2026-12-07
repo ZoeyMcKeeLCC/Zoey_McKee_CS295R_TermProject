@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { FlashCard } from '/src/Classes/FlashCard.js'
+import { useNavigate } from "react-router"
 
 
 
@@ -26,9 +24,12 @@ function submitCardDeck(name, questionList){
 
   playerObject.flashcardDeck.push(tempCard)
   localStorage.setItem("player", JSON.stringify(playerObject))
+  alert("Your question has been successfully saved!")
+  
 }
 
 export function CreationMenu() {
+  const navigate = useNavigate();
   const [error, setError] = useState("")
   const [deckName, setDeckName] = useState("")
   const [questionList, setQuestionList] = useState([["",""],["",""],["",""]])
@@ -56,7 +57,10 @@ export function CreationMenu() {
           </div>
         </form>
         <button className="bg-green-300 rounded-2xl border-2 p-1 m-1" onClick={() => {questionList.push(["", ""]); setQuestionList([...questionList])}}><strong>+</strong> Add Question</button>
-      <button type="submit" className="bg-blue-600 border-2 rounded-2xl w-fit p-1" onClick={() => {validateQuestionSet(questionList) ? submitCardDeck(deckName, questionList) : setError("ERROR: All Question/Answer fields MUST be filled")}}>Submit Card Deck</button>      
+      <button type="submit" className="bg-blue-600 border-2 rounded-2xl w-fit p-1" onClick={() => {validateQuestionSet(questionList) 
+        ? (submitCardDeck(deckName, questionList), navigate('/')) 
+        : setError("ERROR: All Question/Answer fields MUST be filled")}}>Submit Card Deck</button>      
+      
       <p className="flex text-sm text-red-500">{error}</p>
       </section>
         <section className = "flex flex-wrap gap-y-2 gap-x-2 justify-center">
