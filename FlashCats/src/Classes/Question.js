@@ -1,10 +1,18 @@
 export class Question{
-    constructor(question, answer){
-        this.id = this.randomNum(100000, 999999)
+    constructor(id, question, answer){
+        this.id = (id !== undefined ? id : this.randomNum(100000, 999999))
         this.question = question //Stores the flashcards question
         this.answer = answer //Stores the flash cards answer
         this.wasCorrect = undefined //A marker that tracks if the question has been solved or not. True for correct, false for wrong, undefined for not attempted
         this.everSolved = false //A marker that tells the game whether or not the question has ever been solved by the user
+    }
+
+    seed(questionObj){
+        this.id = questionObj.id
+        this.question = questionObj.question
+        this.answer = questionObj.answer
+        this.wasCorrect = questionObj.wasCorrect
+        this.everSolved = questionObj.everSolved
     }
 
     randomNum(min, max) {

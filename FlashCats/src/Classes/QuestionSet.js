@@ -8,19 +8,37 @@ export class QuestionSet{
         this.activeQuestionArray = [...this.questionArray]
     }
 
+    seed(questionSetObj) {
+        console.log("[[[ QuestionSetObj]]]")
+        console.log(questionSetObj)
+        this.questionArray = questionSetObj.questionArray.map(questionObj => {
+        console.log(questionObj)
+        let question = new Question(
+            questionObj.id,
+            questionObj.question,
+            questionObj.answer
+            );
+
+            question.seed(questionObj);
+
+            return question;
+        });
+
+        this.activeQuestionArray = [...this.questionArray];
+    }
+
+
     formatQuestionArray(questionArray){
+        console.log("QS - Formatting Question")
+        console.log(questionArray)
         for(let i = 0; i < questionArray.length; i++){
             console.log(`${(questionArray[i][0])}, ${questionArray[i][1]}`)
             this.questionArray.push(new Question(questionArray[i][0], questionArray[i][1]))
         }
     }
 
-    answerQuestion(){
-        this.activeQuestionArray[0].answerCorrect()
-    }
-
-    popQuestion(){
-        this.activeQuestionArray.splice(0,1)
+    answerQuestion(atIndex){
+        this.activeQuestionArray[atIndex].answerCorrect()
     }
 
     addQuestion(questionParams){
@@ -32,11 +50,25 @@ export class QuestionSet{
         this.questionArray = this.questionArray.filter(card => card.id === cardId)
     }
 
-    checkGuess(guess){
+    unansweredQuestions(){
+        const tempArray = []
+        this.questionArray.forEach(question => question.wasCorrect !== true? tempArray.push(question) : tempArray)
+
+        return tempArray
+    }
+
+    checkGuess(guess, atIndex){
+        console.log(this.questionArray[0])
+        console.log(`Guess: ${guess} atIndex: ${0}`);
+        console.log(`Answer:${this.questionArray[0].answer}`);
         if(this.activeQuestionArray[0].checkGuess(guess)){
+            console.log("Correct!")
+            console.log(this.activeQuestionArray[0].wasCorrect)
             return true
         }
         else{
+            console.log("Incorrect!")
+            console.log(this.activeQuestionArray[0].wasCorrect)
             return false
         }
     }
