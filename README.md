@@ -1,8 +1,8 @@
 # FlashCats
 This project allows users to create and quiz themselves with flash cards. The more you study, the more you can level up your cat adventurer, obtain gold and buy new cosmetics.
 
-#Videos
-Demo: https://www.youtube.com/watch?v=YitUpEBQdDQ
+# Videos
+Demo: https://www.youtube.com/watch?v=YitUpEBQdDQ | 
 Code Walkthrough: https://www.youtube.com/watch?v=K4tTigItA5s
 ## How to Run
 
