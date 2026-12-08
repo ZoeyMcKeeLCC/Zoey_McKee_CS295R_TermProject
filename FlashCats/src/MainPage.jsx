@@ -10,7 +10,6 @@ flashcard decks and allows them
 to enter the quiz menu and create new ones
 /*============================*/
 
-import { useState } from 'react'
 import './App.css'
 import {Player} from '/src/Classes/Player.js'
 import { useNavigate } from "react-router"

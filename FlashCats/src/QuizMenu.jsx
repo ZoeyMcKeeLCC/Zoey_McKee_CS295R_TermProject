@@ -14,10 +14,6 @@ it's questions.
 
 import { useState } from 'react'
 import './App.css'
-import {Player} from '/src/Classes/Player.js'
-import { FlashCard } from '/src/Classes/FlashCard.js'
-import {QuestionSet} from '/src/Classes/QuestionSet.js'
-import {Question} from '/src/Classes/Question.js'
 import { useParams, useNavigate } from "react-router";
 import {Navbar} from './Navbar.jsx'
 
