@@ -1,4 +1,4 @@
-import { FlashCard } from "./Flashcard";
+import { FlashCard } from "./FlashCard.jsx";
 
 export class Player{
 
