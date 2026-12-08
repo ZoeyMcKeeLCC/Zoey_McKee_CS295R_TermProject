@@ -86,7 +86,7 @@ export function CreationMenu() {
       </section>
         <section className = "flex flex-wrap gap-y-2 gap-x-2 justify-center">
           {/* This is where the code actually draws all the questions added to the questionList */}
-            {questionList.map((item, index) => (
+            {questionList.map((_, index) => (
               <div className="flex justify-left">
                 <div className="flex justify-start w-fit flex-col bg-orange-300 m-1 p-2 rounded-2xl border-2" key={index}>
                   <div name="QuestionParams" className = "m-1">
