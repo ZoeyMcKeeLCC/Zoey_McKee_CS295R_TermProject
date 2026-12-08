@@ -22,9 +22,6 @@ function savePlayer(player){
 export function MainPage() {
   const navigate = useNavigate(); 
   const player = (localStorage.getItem("player") !== undefined && localStorage.getItem("player") !== null ? JSON.parse(localStorage.getItem("player")) : new Player("User"));
-  console.log("~~~~~~~~~~ PLAYER OBJECT ~~~~~~~~~~~~~")
-  console.log(player)
-  console.log("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
   savePlayer(player);
   return(
     <div>

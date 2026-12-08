@@ -40,29 +40,22 @@ function returnCorrectPercentageValue(questionArray){
 //Where X = Correct questions and Y = Total questions
 function returnCorrectIncorrectValues(questionArray){
   let correctQuestions = 0
-  console.log("GETTING VALUES")
-  console.log(questionArray)
   for(let i = 0; i < questionArray.length; i++){
-    console.log(questionArray[i])
     if(questionArray[i].wasCorrect){
       correctQuestions++
     }
   }
-  console.log(`correctQuestion: ${correctQuestions}`)
   return `${correctQuestions}/${questionArray.length} Question Correct`
 }
 
 //Return True/False if guess and question.answer of passed in Question obj are equal
 function checkGuess(question, guess){
-  console.log(`Comparing ${question.answer.toLowerCase().replace(' ','')} and ${guess.toLowerCase().replace(' ','')}`)
   if(question.answer.toLowerCase().replace(' ','') === guess.toLowerCase().replace(' ','')){
     question.wasCorrect = true
-    console.log("~~~~~~~~~ QUESTION CORRECT!!! ~~~~~~~~~")
     return true
   }
 
   question.wasCorrect = false
-  console.log("~~~~~~~~~ QUESTION INCORRECT!!! ~~~~~~~~~")
   return false
 }
 
@@ -96,8 +89,6 @@ export function QuizMenu() {
         <div className ="flex justify-start">
         
           <div className = "flex flex-col gap-y-4 ">
-            {console.log(selectedDeck)}
-            {console.log(selectedDeck.questionArray)}
             {selectedDeck.questionArray[activeQuestionIndex] === undefined 
             ? <div>
                 <p>You're all done!</p>

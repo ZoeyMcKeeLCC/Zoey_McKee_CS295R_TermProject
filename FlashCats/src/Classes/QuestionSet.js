@@ -10,7 +10,6 @@ FlashCard object to store an array of
 Question Objects.
 /*============================*/
 
-
 /* == NOTE ABOUT CLASSES == /*
 
 I initially tried using classes
@@ -37,10 +36,7 @@ export class QuestionSet{
 
     //UNUSED FUNCTION, Seeding failed to be implemented properly.
     seed(questionSetObj) {
-        console.log("!!! BAD SEED !!!")
-        console.log(questionSetObj)
         this.questionArray = questionSetObj.questionArray.map(questionObj => {
-        console.log(questionObj)
         let question = new Question(
             questionObj.id,
             questionObj.question,
@@ -57,11 +53,8 @@ export class QuestionSet{
 
     //UNUSED FUNCTION, Seeding failed to be implemented properly.
     iterativeSeed(questionSetObj){
-        console.log("[[[ questionSetObj ]]]")
-        console.log(questionSetObj)
         this.questionArray = []
         for(let i = 0; i < questionSetObj.questionArray.length; i++){
-            console.log(questionSetObj)
             let tempQuestion = new Question(undefined, undefined, undefined)
             tempQuestion.seed(questionSetObj.questionArray[i])
         }
@@ -70,10 +63,7 @@ export class QuestionSet{
 
     //Takes in a 2D array of [["Question","Answer"]], converts them to Question objects
     formatQuestionArray(questionArray){
-        console.log("QS - Formatting Question")
-        console.log(questionArray)
         for(let i = 0; i < questionArray.length; i++){
-            console.log(`${(questionArray[i][0])}, ${questionArray[i][1]}`)
             this.questionArray.push(new Question(questionArray[i][0], questionArray[i][1]))
         }
     }
@@ -104,17 +94,10 @@ export class QuestionSet{
 
     //UNUSED FUNCTION - runs check guess with input parameter of a Question at a specified index
     checkGuess(guess, atIndex){
-        console.log(this.questionArray[0])
-        console.log(`Guess: ${guess} atIndex: ${0}`);
-        console.log(`Answer:${this.questionArray[0].answer}`);
         if(this.activeQuestionArray[0].checkGuess(guess)){
-            console.log("Correct!")
-            console.log(this.activeQuestionArray[0].wasCorrect)
             return true
         }
         else{
-            console.log("Incorrect!")
-            console.log(this.activeQuestionArray[0].wasCorrect)
             return false
         }
     }
@@ -136,15 +119,12 @@ export class QuestionSet{
 
     //UNUSED FUNCTION - Shuffles the deck by generating random values between 0 and questionArray length
     ShuffleDeck(){
-        console.log(`Shuffling deck! Array Length: ${this.activeQuestionArray.length}`)
         for(let i = 0; i < this.activeQuestionArray.length*5;i++){
             let randIndexA = this.randomNum(0,this.activeQuestionArray.length);
             let randIndexB = this.randomNum(0,this.activeQuestionArray.length);
-            console.log(`Index A: ${randIndexA} Index B: ${randIndexB}`);
             [this.activeQuestionArray[randIndexA], this.activeQuestionArray[randIndexB]] = [this.activeQuestionArray[randIndexB], this.activeQuestionArray[randIndexA]]
         }
         this.questionArray = [...this.questionArray];
-        console.log(this.activeQuestionArray)
     }
 
     //Resets the active question

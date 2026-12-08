@@ -53,14 +53,12 @@ export class Question{
 
     //DEV FUNCTION - Auto answers question as correct
     answerCorrect(){
-        console.log("Auto Correct..")
         this.wasCorrect = true
         this.everSolved = true
     }
 
     //Resets Question options
     resetQuestion(){
-        console.log("Question status reset!!!")
         this.wasCorrect = undefined
     }
 

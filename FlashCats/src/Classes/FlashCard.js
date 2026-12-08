@@ -34,15 +34,11 @@ export class FlashCard{
     }
 
 seed(flashcardObj) {
-    console.log("[[[ flashcardObj ]]]")
-    console.log(flashcardObj)
     this.id = flashcardObj.id;
     this.name = flashcardObj.name;
     this.examDate = flashcardObj.examDate;
 
     this.questionList = new QuestionSet(undefined);
-
-    console.log(flashcardObj.questionList)
     this.questionList.iterativeSeed(flashcardObj.questionList);
 }
 
@@ -59,7 +55,6 @@ seed(flashcardObj) {
     }
 
     resetCurrentQuestion(){
-        console.log("~~ RESETTING QUESTION STATUS ~~")
         this.questionList.resetCurrentQuestion()
     }
 

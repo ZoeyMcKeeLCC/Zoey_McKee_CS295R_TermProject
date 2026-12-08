@@ -34,7 +34,6 @@ function validateQuestionSet(questionSet){
 //Handles when Submit button pressed, creates blank flashcard,
 //copies values of playerobject and saves player in LS
 function submitCardDeck(name, questionList){
-  console.log("Submitting Card Deck...")
   const tempCard = new FlashCard(name, questionList);
   const playerObject = JSON.parse(localStorage.getItem("player"))
 
