@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { FlashCard } from '/src/Classes/FlashCard.js'
 import { useNavigate } from "react-router"
-
+import {Navbar} from './Navbar.jsx'
 
 
 function validateQuestionSet(questionSet){
@@ -48,7 +48,9 @@ export function CreationMenu() {
 };
   return(
     <div>
+      <Navbar />
       <section className="bg-blue-300 p-1">
+        <button className="bg-gray-200 text-sm p-1 m-2 h-fit justify-left mr-auto" onClick={() => {navigate('/')}}>Go Back</button>
         <h1 className="flex items-center justify-center m-2 text-xl"><strong>Create New Flashcard Deck</strong></h1>
         <form>
           <div id="header" className="flex flex-col justify-left w-1/3 m-2">
@@ -61,7 +63,7 @@ export function CreationMenu() {
         ? (submitCardDeck(deckName, questionList), navigate('/')) 
         : setError("ERROR: All Question/Answer fields MUST be filled")}}>Submit Card Deck</button>      
       
-      <p className="flex text-sm text-red-500">{error}</p>
+      <p className="flex text-sm text-red-700 justify-center">{error}</p>
       </section>
         <section className = "flex flex-wrap gap-y-2 gap-x-2 justify-center">
             {questionList.map((item, index) => (

@@ -1,8 +1,8 @@
 //Question class, acts as the object stored by the QuestionSet of the
 //FlashCard obj. Holds the questions, answers, and state of each question
 export class Question{
-    constructor(id, question, answer){
-        this.id = (id !== undefined ? id : this.randomNum(100000, 999999))
+    constructor(question, answer){
+        this.id = this.randomNum(100000, 999999)
         this.question = question //Stores the flashcards question
         this.answer = answer //Stores the flash cards answer
         this.wasCorrect = undefined //A marker that tracks if the question has been solved or not. True for correct, false for wrong, undefined for not attempted

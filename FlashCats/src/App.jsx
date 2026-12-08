@@ -2,11 +2,7 @@ import './App.css'
 import {MainPage} from './MainPage.jsx'
 import {QuizMenu} from './QuizMenu.jsx'
 import {CreationMenu} from './CreationMenu.jsx'
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router"
-
-function savePlayer(player){
-    localStorage.setItem("player", JSON.stringify(player))
-}
+import { BrowserRouter, Routes, Route } from "react-router"
 
 function App() {
   return(
