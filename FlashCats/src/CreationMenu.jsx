@@ -79,9 +79,11 @@ export function CreationMenu() {
         </form>
         <button className="bg-green-300 rounded-2xl border-2 p-1 m-1" onClick={() => {questionList.push(["", ""]); setQuestionList([...questionList])}}><strong>+</strong> Add Question</button>
       <button type="submit" className="bg-blue-600 border-2 rounded-2xl w-fit p-1" onClick={() => {validateQuestionSet(questionList) 
-        ? (submitCardDeck(deckName, questionList), navigate('/')) 
+        ? deckName.length > 0
+        ? (submitCardDeck(deckName, questionList), navigate('/'))
+        : alert("You must enter name for this flash card deck!") 
         : setError("ERROR: All Question/Answer fields MUST be filled")}}>Submit Card Deck</button>      
-      
+
       <p className="flex text-sm text-red-700 justify-center">{error}</p>
       </section>
         <section className = "flex flex-wrap gap-y-2 gap-x-2 justify-center">
