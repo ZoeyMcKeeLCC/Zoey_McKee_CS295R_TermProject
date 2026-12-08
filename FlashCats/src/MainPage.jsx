@@ -1,3 +1,15 @@
+/*============================/*
+12/7/2026
+Code written by: Zoey McKee
+AI Policy: Chatgpy and Claude were, 
+used to generate code examples.
+
+MainPage.jsx - Home page React
+component, displays all the user's
+flashcard decks and allows them 
+to enter the quiz menu and create new ones
+/*============================*/
+
 import { useState } from 'react'
 import './App.css'
 import {Player} from '/src/Classes/Player.js'
@@ -10,8 +22,6 @@ function savePlayer(player){
 
 export function MainPage() {
   const navigate = useNavigate(); 
-  const [quizSelected, setQuizSelected] = useState(138273)
-  const test = new Player("test")
   const player = (localStorage.getItem("player") !== undefined && localStorage.getItem("player") !== null ? JSON.parse(localStorage.getItem("player")) : new Player("User"));
   console.log("~~~~~~~~~~ PLAYER OBJECT ~~~~~~~~~~~~~")
   console.log(player)
@@ -20,6 +30,7 @@ export function MainPage() {
   return(
     <div>
       <Navbar />
+      {/* Title Bar */}
       <div div="flex justify-right">
         <h1 className="font-bold text-3xl select-none m-2">Welcome back, {player.username}</h1>
       </div>
@@ -28,11 +39,13 @@ export function MainPage() {
         <button className="bg-red-300 rounded-2xl border-2 text-sm w-fit p-1 m-1" onClick={() => navigate(`/create`)}>Add New Flashcard Deck!</button>
         <div className="flex bg-gray-200 min-h-[70svh] rounded-2xl m-2">
           <div className="flex flex-wrap gap-y-2 gap-x-2 justify-center">
+          {/*Flash Card Deck list*/}
           {player.flashcardDeck.length < 1 
           ? <div className="flex justify-center m-4">Click `Add New Flashcard Deck` button to start making your first deck!</div>
           : player.flashcardDeck.map((item, index) => (
                           <div key={player.flashcardDeck[index].id} className="flex justify-left">
-                <div className="flex justify-start flex-col bg-orange-300 m-1 p-2 rounded-2xl border-2 w-64 h-[20svh]" onClick={() => {setQuizSelected(player.flashcardDeck[index].id); navigate(`/quiz/${player.flashcardDeck[index].id}`)}}  key={index}>
+                <div className="flex justify-start flex-col bg-orange-300 m-1 p-2 rounded-2xl border-2 w-64 h-[20svh]" onClick={() => {navigate(`/quiz/${player.flashcardDeck[index].id}`)}}  key={index}>
+                {/* Delete Button - Unfinsihed */}
                 <button className="bg-red-300 rounded-2xl border-2 text-sm p-px w-fit select-none" onClick={() => 
                   confirm(`Are you sure you want to delete the flashcard Deck ${player.flashcardDeck[index]}?`)
                   ? (player.flashCardDeck = [...player.flashCardDeck.splice(0,index), ...player.flashCardDeck.splice(index,player.flashCardDeck.length)], savePlayer(player))

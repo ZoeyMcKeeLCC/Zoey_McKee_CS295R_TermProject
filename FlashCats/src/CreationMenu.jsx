@@ -1,10 +1,24 @@
+/*============================/*
+12/7/2026
+Code written by: Zoey McKee
+AI Policy: Chatgpy and Claude were, 
+used to generate code examples.
+
+CreationMenu.jsx - Creation menu
+React component, returns the HTML
+code for a webpage to allow users
+to enter in new flashcard info
+and it adds it to the existing
+Player object in localstorage
+/*============================*/
+
 import { useState } from 'react'
 import './App.css'
 import { FlashCard } from '/src/Classes/FlashCard.js'
 import { useNavigate } from "react-router"
 import {Navbar} from './Navbar.jsx'
 
-
+//Takes in questionSet, ensures all values have been filled
 function validateQuestionSet(questionSet){
   for(let i = 0; i < questionSet.length; i++){
     for(let j = 0; j < questionSet[i].length; j++){
@@ -17,6 +31,8 @@ function validateQuestionSet(questionSet){
   return true
 }
 
+//Handles when Submit button pressed, creates blank flashcard,
+//copies values of playerobject and saves player in LS
 function submitCardDeck(name, questionList){
   console.log("Submitting Card Deck...")
   const tempCard = new FlashCard(name, questionList);
@@ -28,17 +44,21 @@ function submitCardDeck(name, questionList){
   
 }
 
+//CreationMenu core
 export function CreationMenu() {
   const navigate = useNavigate();
   const [error, setError] = useState("")
   const [deckName, setDeckName] = useState("")
   const [questionList, setQuestionList] = useState([["",""],["",""],["",""]])
 
+  //Updates the question at a given index
   const updateQuestionByIndex = (targetIndex, newValue) => {
     setQuestionList(prevItems => 
       prevItems.map((item, index) => (index === targetIndex ? [newValue,item[1]] : item))
   );
   }
+
+  //Updates the answer at a given index
   const updateAnswerByIndex = (targetIndex, newValue) => {
     setQuestionList(prevItems => 
       prevItems.map((item, index) => (index === targetIndex ? [item[0], newValue] : item))
@@ -66,6 +86,7 @@ export function CreationMenu() {
       <p className="flex text-sm text-red-700 justify-center">{error}</p>
       </section>
         <section className = "flex flex-wrap gap-y-2 gap-x-2 justify-center">
+          {/* This is where the code actually draws all the questions added to the questionList */}
             {questionList.map((item, index) => (
               <div className="flex justify-left">
                 <div className="flex justify-start w-fit flex-col bg-orange-300 m-1 p-2 rounded-2xl border-2" key={index}>

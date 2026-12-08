@@ -1,3 +1,17 @@
+/*============================/*
+12/7/2026
+Code written by: Zoey McKee
+AI Policy: Chatgpy and Claude were, 
+used to generate code examples.
+
+QuizMenu.jsx - quiz menu
+React component, returns the HTML
+code for a webpage that pulls the 
+Player objects flashcard deck object
+out of LS and quizzes the player on
+it's questions.
+/*============================*/
+
 import { useState } from 'react'
 import './App.css'
 import {Player} from '/src/Classes/Player.js'
@@ -13,6 +27,9 @@ function initPlayer(){
   //Runs the seed method on the newly created Player obj to intantiate all the classes
   return rawData
 }
+
+//Returns a stylized string of 'X%'
+//Where X = the percentage of questions in array amarked as correct.
 function returnCorrectPercentageValue(questionArray){
   let correctQuestions = 0
   for(let i = 0; i < questionArray.length; i++){
@@ -23,6 +40,8 @@ function returnCorrectPercentageValue(questionArray){
   return `${Math.floor((Number(correctQuestions)/Number(questionArray.length))*100)}%`
 }
 
+//Returns a stylized string of X/Y Questions Correct
+//Where X = Correct questions and Y = Total questions
 function returnCorrectIncorrectValues(questionArray){
   let correctQuestions = 0
   console.log("GETTING VALUES")
@@ -37,6 +56,7 @@ function returnCorrectIncorrectValues(questionArray){
   return `${correctQuestions}/${questionArray.length} Question Correct`
 }
 
+//Return True/False if guess and question.answer of passed in Question obj are equal
 function checkGuess(question, guess){
   console.log(`Comparing ${question.answer.toLowerCase().replace(' ','')} and ${guess.toLowerCase().replace(' ','')}`)
   if(question.answer.toLowerCase().replace(' ','') === guess.toLowerCase().replace(' ','')){
@@ -50,23 +70,25 @@ function checkGuess(question, guess){
   return false
 }
 
-export function QuizMenu() {
-  const navigate = useNavigate(); 
 
-  const [player, getPlayer] = useState(initPlayer())
+//Main QuizMenu core
+export function QuizMenu() {
+  //Pulls id from URL into deckId var
+  const navigate = useNavigate(); 
   const { id } = useParams();
   const deckId = Number(id)
-  console.log(`| deckId :${deckId} |`)
-  console.log(deckId)
-  const [count, setCount] = useState([])
-  const selectedDeck = (player.flashcardDeck.find(deck => deck.id === deckId).questionList);
-  const [input, setInput] = useState("")
-  const [activeQuestionIndex, setActiveQuestion] = useState(0)
 
-console.log("--- player ---")
-console.log(player)
-console.log("--- selectedDeck ---")
-console.log(selectedDeck)
+  //Pulls player obj from LS
+  const [player, setPlayer] = useState(initPlayer())
+
+  //Pulls the questionList of the flashcard deck from the player where it's id = the id in URL
+  const selectedDeck = (player.flashcardDeck.find(deck => deck.id === deckId).questionList);
+
+  //State var for input field
+  const [input, setInput] = useState("")
+
+  //State var for index of which question the player is on
+  const [activeQuestionIndex, setActiveQuestion] = useState(0)
 
   return (
     <div>      
@@ -98,11 +120,8 @@ console.log(selectedDeck)
         : <p className="invisible">Hidden</p>}
       </div>
         <div>
-        {/*selectedDeck.questionArray[activeQuestionIndex] != undefined && 
-          <input type="text" value={input} className="border-1" onChange={(e) => {setInput(e.target.value)}} />}
-        {console.log(`activeQuestion: ${activeQuestionIndex}`)*/}
         {
-          /*Button*/
+          /*Player interaction Menu (button and input field)*/
           selectedDeck.questionArray[activeQuestionIndex]?.wasCorrect 
             ? <button className="b-1 bg-green-200 p-1 m-1" onClick={() => {setActiveQuestion(prev => prev+1), setInput("")}}>Next</button>
             : selectedDeck.questionArray[activeQuestionIndex]?.wasCorrect == false 

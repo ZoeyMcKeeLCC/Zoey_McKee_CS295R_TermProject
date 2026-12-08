@@ -1,3 +1,27 @@
+/*============================/*
+12/7/2026
+Code written by: Zoey McKee
+AI Policy: Chatgpy and Claude were, 
+used to generate code examples.
+
+Flashcard.js - Class definition for
+the FlashCard object, stores a QuestionList
+and specific FlashCard Deck information.
+/*============================*/
+
+
+/* == NOTE ABOUT CLASSES == /*
+
+I initially tried using classes
+for the entirety of this project,
+but due to the way converting an object
+to JSON only converts ENUMERABLE properties
+to JSON, functions get left behind. Because
+of this the way classes have been implemented
+into this project is not ideal
+
+/*==========================*/
+
 import {QuestionSet} from '/src/Classes/QuestionSet.js'
 
 export class FlashCard{

@@ -1,3 +1,28 @@
+/*============================/*
+12/7/2026
+Code written by: Zoey McKee
+AI Policy: Chatgpy and Claude were, 
+used to generate code examples.
+
+QuestionSet.js - Class definition for
+the QuestionSet object, used by a
+FlashCard object to store an array of
+Question Objects.
+/*============================*/
+
+
+/* == NOTE ABOUT CLASSES == /*
+
+I initially tried using classes
+for the entirety of this project,
+but due to the way converting an object
+to JSON only converts ENUMERABLE properties
+to JSON, functions get left behind. Because
+of this the way classes have been implemented
+into this project is not ideal
+
+/*==========================*/
+
 import {Question} from '/src/Classes/Question.js'
 
 //QuestionSet object. A class held by the FlashCard that allows it to perform
@@ -6,12 +31,11 @@ export class QuestionSet{
     
     constructor(questionArray){
         this.questionArray = []
-        questionArray != null &&questionArray != undefined ? this.formatQuestionArray(questionArray) : this.questionArray
+        questionArray != null && questionArray != undefined ? this.formatQuestionArray(questionArray) : this.questionArray
         this.activeQuestionArray = [...this.questionArray]
     }
 
-    //Seed method. Takes in an object with QuestionSet parameters
-    //and sets it's own values equal to them
+    //UNUSED FUNCTION, Seeding failed to be implemented properly.
     seed(questionSetObj) {
         console.log("!!! BAD SEED !!!")
         console.log(questionSetObj)
@@ -31,6 +55,7 @@ export class QuestionSet{
         this.activeQuestionArray = [...this.questionArray];
     }
 
+    //UNUSED FUNCTION, Seeding failed to be implemented properly.
     iterativeSeed(questionSetObj){
         console.log("[[[ questionSetObj ]]]")
         console.log(questionSetObj)
@@ -43,6 +68,7 @@ export class QuestionSet{
     }
 
 
+    //Takes in a 2D array of [["Question","Answer"]], converts them to Question objects
     formatQuestionArray(questionArray){
         console.log("QS - Formatting Question")
         console.log(questionArray)
@@ -52,19 +78,23 @@ export class QuestionSet{
         }
     }
 
+    //DEV FUNCTION - Auto marks a Question as correct
     answerQuestion(atIndex){
         this.activeQuestionArray[atIndex].answerCorrect()
     }
 
+    //Adds a question to the question array from array formatted [["Question","Answer"]]
     addQuestion(questionParams){
         //Adds a new question to the questionArray
         this.questionArray.push(new Question(this,this.getNextCardId(), questionParams.question, questionParams.answer))
     }
 
+    //Removes Question of specified Id
     removeQuestion(cardId){
         this.questionArray = this.questionArray.filter(card => card.id === cardId)
     }
 
+    //UNUSED FUNCTION - returns a list of questions that haven't been answered yet
     unansweredQuestions(){
         const tempArray = []
         this.questionArray.forEach(question => question.wasCorrect !== true? tempArray.push(question) : tempArray)
@@ -72,6 +102,7 @@ export class QuestionSet{
         return tempArray
     }
 
+    //UNUSED FUNCTION - runs check guess with input parameter of a Question at a specified index
     checkGuess(guess, atIndex){
         console.log(this.questionArray[0])
         console.log(`Guess: ${guess} atIndex: ${0}`);
@@ -103,6 +134,7 @@ export class QuestionSet{
         return count;
     }
 
+    //UNUSED FUNCTION - Shuffles the deck by generating random values between 0 and questionArray length
     ShuffleDeck(){
         console.log(`Shuffling deck! Array Length: ${this.activeQuestionArray.length}`)
         for(let i = 0; i < this.activeQuestionArray.length*5;i++){
@@ -115,14 +147,16 @@ export class QuestionSet{
         console.log(this.activeQuestionArray)
     }
 
+    //Resets the active question
     resetCurrentQuestion(){
         this.activeQuestionArray[0].resetQuestion();
     }
 
+    //Generates a random number between two values
     randomNum(min, max) {
         const minCeiled = Math.ceil(min);
         const maxFloored = Math.floor(max);
         return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
-}
+    }
 
 }
